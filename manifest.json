@@ -1,0 +1,107 @@
+{
+  "name": "gopeed-extension-dailymotion",
+  "author": "maheladissa",
+  "title": "Dailymotion Downloader",
+  "description": "Downloads Dailymotion videos, private links, playlists, 60fps streams, direct MP4/HLS, subtitles, and thumbnails.",
+  "icon": "icon.png",
+  "version": "1.1.0",
+  "homepage": "https://github.com/maheladissa/gopeed-extension-dailymotion",
+  "repository": {
+    "url": "https://github.com/maheladissa/gopeed-extension-dailymotion"
+  },
+  "scripts": [
+    {
+      "event": "onResolve",
+      "match": {
+        "urls": [
+          "*://*.dailymotion.com/video/*",
+          "*://dailymotion.com/video/*",
+          "*://*.dailymotion.com/embed/*",
+          "*://dailymotion.com/embed/*",
+          "*://*.dailymotion.com/crawler/video/*",
+          "*://*.dailymotion.com/swf/*",
+          "*://*.dailymotion.com/playlist/*",
+          "*://dailymotion.com/playlist/*",
+          "*://*.dailymotion.com/player*",
+          "*://dailymotion.com/player*",
+          "*://dai.ly/*"
+        ]
+      },
+      "entry": "dist/index.js"
+    }
+  ],
+  "settings": [
+    {
+      "name": "quality",
+      "title": "Video Quality",
+      "description": "Select preferred resolution/framerate or list all available streams",
+      "type": "string",
+      "value": "best",
+      "options": [
+        { "label": "Best Available", "value": "best" },
+        { "label": "Show All Qualities", "value": "all" },
+        { "label": "1080p60", "value": "1080p60" },
+        { "label": "1080p", "value": "1080" },
+        { "label": "720p60", "value": "720p60" },
+        { "label": "720p", "value": "720" },
+        { "label": "480p", "value": "480" },
+        { "label": "380p", "value": "380" },
+        { "label": "240p", "value": "240" }
+      ]
+    },
+    {
+      "name": "preferFormat",
+      "title": "Preferred Format",
+      "description": "Prefer direct progressive MP4 (faster multi-connection download) or HLS stream",
+      "type": "string",
+      "value": "mp4",
+      "options": [
+        { "label": "Direct MP4 (Faster, fallback to HLS)", "value": "mp4" },
+        { "label": "HLS Stream (.ts / .mp4)", "value": "hls" },
+        { "label": "Both MP4 & HLS (for Show All)", "value": "both" }
+      ]
+    },
+    {
+      "name": "filenameTemplate",
+      "title": "Filename Template",
+      "description": "Variables: {title}, {id}, {quality}, {owner}, {date}",
+      "type": "string",
+      "value": "{title} [{quality}]"
+    },
+    {
+      "name": "downloadSubtitles",
+      "title": "Subtitles",
+      "description": "Enter 'off', 'all', or comma-separated language codes (e.g. en,fr,es)",
+      "type": "string",
+      "value": "off"
+    },
+    {
+      "name": "downloadThumbnail",
+      "title": "Download Thumbnail",
+      "description": "Save the highest-resolution video poster/thumbnail image",
+      "type": "boolean",
+      "value": false
+    },
+    {
+      "name": "playlistLimit",
+      "title": "Playlist Video Limit",
+      "description": "Maximum number of videos to resolve from a playlist",
+      "type": "number",
+      "value": 50
+    },
+    {
+      "name": "cookie",
+      "title": "Custom Cookie",
+      "description": "Optional Dailymotion Cookie header for age-restricted or private account videos",
+      "type": "string",
+      "value": ""
+    },
+    {
+      "name": "userAgent",
+      "title": "Custom User-Agent",
+      "description": "Optional User-Agent override for Dailymotion requests",
+      "type": "string",
+      "value": ""
+    }
+  ]
+}

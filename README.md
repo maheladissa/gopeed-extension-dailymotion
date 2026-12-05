@@ -1,6 +1,6 @@
 # gopeed-extension-dailymotion
 
-Gopeed v2 extension for downloading Dailymotion videos and playlists.
+[Gopeed](https://github.com/GopeedLab/gopeed) v2 extension for downloading Dailymotion videos and playlists.
 
 ## Installation
 
@@ -46,3 +46,16 @@ npm run build
 2. Open Gopeed -> **Extensions** -> click the install button **5 times in a row** to enable developer mode.
 3. Select this project directory in the folder picker.
 4. Logs are written to `logs/extension.log` inside the Gopeed installation directory.
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+<div align="center">
+
+[![Built with Antigravity](https://img.shields.io/badge/Built_with-Antigravity-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](https://antigravity.google)
+
+</div>
+
